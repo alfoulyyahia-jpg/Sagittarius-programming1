@@ -1,0 +1,82 @@
+{
+  "name": "LessonVideo",
+  "type": "object",
+  "properties": {
+    "lesson_id": {
+      "type": "string",
+      "description": "Lesson this video belongs to"
+    },
+    "course_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "file",
+        "youtube",
+        "url"
+      ],
+      "enumColors": [
+        "blue",
+        "red",
+        "gray"
+      ],
+      "default": "url",
+      "description": "file = private upload opened through a signed link, youtube = embed, url = direct video link"
+    },
+    "url": {
+      "type": "string",
+      "description": "Private storage URI for uploads, or the public video / YouTube link"
+    },
+    "transcript": {
+      "type": "string",
+      "description": "Video transcript used by the lesson AI"
+    },
+    "order": {
+      "type": "number",
+      "description": "Position inside the lesson"
+    }
+  },
+  "required": [
+    "lesson_id",
+    "title",
+    "url"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

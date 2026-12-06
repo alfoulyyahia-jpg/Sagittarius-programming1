@@ -1,0 +1,84 @@
+{
+  "name": "Certificate",
+  "type": "object",
+  "properties": {
+    "student_name": {
+      "type": "string"
+    },
+    "student_email": {
+      "type": "string"
+    },
+    "course_id": {
+      "type": "string"
+    },
+    "track_title": {
+      "type": "string",
+      "description": "Course title printed on the certificate"
+    },
+    "language": {
+      "type": "string",
+      "description": "Programming language of the course"
+    },
+    "average_score": {
+      "type": "number",
+      "description": "Average quiz score percentage"
+    },
+    "result_status": {
+      "type": "string",
+      "description": "Assessment status printed on the certificate"
+    },
+    "signature_name": {
+      "type": "string"
+    },
+    "tracking_id": {
+      "type": "string",
+      "description": "Unique verification ID"
+    },
+    "issued_date": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "student_name",
+    "tracking_id"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

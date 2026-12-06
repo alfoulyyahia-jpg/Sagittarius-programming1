@@ -1,0 +1,136 @@
+{
+  "name": "Course",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Course title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Course description shown on the card"
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "python",
+        "javascript",
+        "c",
+        "cpp",
+        "csharp",
+        "html_css",
+        "sql",
+        "figma",
+        "general"
+      ],
+      "enumColors": [
+        "yellow",
+        "purple",
+        "gray",
+        "blue",
+        "green",
+        "pink",
+        "blue",
+        "purple",
+        "gray"
+      ],
+      "description": "Primary programming language of the course",
+      "default": "python"
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ],
+      "default": "beginner"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Cover image URL"
+    },
+    "accent": {
+      "type": "string",
+      "enum": [
+        "violet",
+        "blue",
+        "emerald",
+        "amber",
+        "rose",
+        "cyan"
+      ],
+      "default": "violet",
+      "description": "Colour accent used on the course card"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "needs_review",
+        "published"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "green"
+      ],
+      "default": "draft"
+    },
+    "published": {
+      "type": "boolean",
+      "default": false,
+      "description": "Visible to students"
+    },
+    "order": {
+      "type": "number",
+      "description": "Display order"
+    },
+    "required_sections": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "reading"
+      ],
+      "description": "Activity sections a student must complete to finish a lesson"
+    },
+    "certificate_min_score": {
+      "type": "number",
+      "default": 70,
+      "description": "Minimum quiz average for the certificate"
+    },
+    "signature_name": {
+      "type": "string",
+      "description": "Name printed in the certificate signature area"
+    }
+  },
+  "required": [
+    "title",
+    "language"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

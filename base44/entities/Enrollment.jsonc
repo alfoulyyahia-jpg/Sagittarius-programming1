@@ -1,0 +1,82 @@
+{
+  "name": "Enrollment",
+  "type": "object",
+  "properties": {
+    "course_key": {
+      "type": "string",
+      "description": "Curriculum track enrolled in"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "completed"
+      ],
+      "enumColors": [
+        "blue",
+        "green"
+      ],
+      "default": "active",
+      "description": "Enrollment state"
+    },
+    "last_lesson_id": {
+      "type": "string",
+      "description": "Most recently opened lesson"
+    }
+  },
+  "required": [
+    "course_key"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

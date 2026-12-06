@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المنتدى - SAGITTARIUS</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #0f1117; color: #e2e8f0; min-height: 100vh; display: flex; }
+    .sidebar { width: 240px; background: #161b2e; border-left: 1px solid #1e293b; padding: 24px 0; display: flex; flex-direction: column; position: fixed; height: 100vh; right: 0; }
+    .logo { font-size: 22px; font-weight: 800; padding: 0 20px 24px; background: linear-gradient(135deg, #7c3aed, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; border-bottom: 1px solid #1e293b; }
+    .nav a { display: flex; align-items: center; gap: 12px; padding: 12px 20px; color: #94a3b8; text-decoration: none; font-size: 14px; transition: all 0.2s; }
+    .nav a:hover, .nav a.active { background: #1e293b; color: #a78bfa; }
+    .nav a .icon { font-size: 18px; width: 20px; text-align: center; }
+    .main { flex: 1; margin-right: 240px; padding: 24px; }
+    .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+    h1 { font-size: 22px; font-weight: 700; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid #1e293b; background: transparent; color: #94a3b8; font-size: 13px; cursor: pointer; transition: all 0.2s; }
+    .filter-btn.active, .filter-btn:hover { background: #7c3aed; color: white; border-color: #7c3aed; }
+    .btn { padding: 8px 18px; border-radius: 8px; border: none; font-size: 14px; font-weight: 600; cursor: pointer; background: linear-gradient(135deg, #7c3aed, #06b6d4); color: white; }
+    .layout { display: grid; grid-template-columns: 1fr 380px; gap: 16px; }
+    .posts-list { display: flex; flex-direction: column; gap: 12px; }
+    .post-card { background: #161b2e; border: 1px solid #1e293b; border-radius: 12px; padding: 18px; cursor: pointer; transition: border-color 0.2s; }
+    .post-card:hover, .post-card.active { border-color: #7c3aed; }
+    .post-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+    .avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #7c3aed, #06b6d4); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+    .post-meta { flex: 1; }
+    .post-meta h3 { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+    .post-meta .author { font-size: 12px; color: #64748b; }
+    .post-body { color: #94a3b8; font-size: 13px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 11px; background: #1e293b; color: #94a3b8; margin-top: 8px; }
+    .detail-panel { background: #161b2e; border: 1px solid #1e293b; border-radius: 12px; padding: 20px; height: fit-content; position: sticky; top: 24px; }
+    .detail-panel h2 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+    .detail-content { color: #94a3b8; font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+    .comments-section h3 { font-size: 14px; font-weight: 600; margin-bottom: 12px; color: #a78bfa; }
+    .comment { background: #0f1117; border-radius: 8px; padding: 12px; margin-bottom: 8px; }
+    .comment .c-author { font-size: 12px; font-weight: 600; color: #a78bfa; margin-bottom: 4px; }
+    .comment .c-text { font-size: 13px; color: #94a3b8; }
+    textarea { width: 100%; background: #0f1117; color: #e2e8f0; border: 1px solid #1e293b; border-radius: 8px; padding: 10px; font-size: 13px; outline: none; resize: none; min-height: 80px; font-family: inherit; margin-bottom: 8px; }
+    textarea:focus { border-color: #7c3aed; }
+    .btn-sm { padding: 7px 16px; border-radius: 8px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; background: #7c3aed; color: white; width: 100%; }
+    .empty { text-align: center; padding: 40px 20px; color: #4b5563; }
+    /* Modal */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: #00000088; z-index: 100; align-items: center; justify-content: center; }
+    .modal-overlay.open { display: flex; }
+    .modal { background: #161b2e; border: 1px solid #1e293b; border-radius: 14px; padding: 28px; width: 500px; max-width: 95vw; }
+    .modal h2 { font-size: 18px; font-weight: 700; margin-bottom: 20px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 6px; }
+    input, select { width: 100%; background: #0f1117; color: #e2e8f0; border: 1px solid #1e293b; border-radius: 8px; padding: 10px 14px; font-size: 14px; outline: none; font-family: inherit; }
+    input:focus, select:focus { border-color: #7c3aed; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 4px; }
+    .btn-outline { padding: 8px 18px; border-radius: 8px; border: 1px solid #1e293b; background: transparent; color: #e2e8f0; font-size: 14px; font-weight: 600; cursor: pointer; flex: 1; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo">SAGITTARIUS</div>
+    <nav class="nav">
+      <a href="dashboard.html"><span class="icon">🏠</span> لوحة التحكم</a>
+      <a href="lessons.html"><span class="icon">📚</span> الدروس</a>
+      <a href="compiler.html"><span class="icon">💻</span> المترجم</a>
+      <a href="notebook.html"><span class="icon">📓</span> الدفتر</a>
+      <a href="forum.html" class="active"><span class="icon">💬</span> المنتدى</a>
+      <a href="ai.html"><span class="icon">🤖</span> مساعد AI</a>
+      <a href="profile.html"><span class="icon">👤</span> الملف الشخصي</a>
+      <a href="settings.html"><span class="icon">⚙️</span> الإعدادات</a>
+      <a href="contact.html"><span class="icon">📩</span> تواصل معنا</a>
+      <a href="admin.html"><span class="icon">🛡️</span> لوحة الأدمن</a>
+    </nav>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <h1>💬 منتدى المجتمع</h1>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <div class="filters">
+          <button class="filter-btn active" onclick="filterPosts('all', this)">الكل</button>
+          <button class="filter-btn" onclick="filterPosts('general', this)">عام</button>
+          <button class="filter-btn" onclick="filterPosts('python', this)">Python</button>
+          <button class="filter-btn" onclick="filterPosts('javascript', this)">JavaScript</button>
+          <button class="filter-btn" onclick="filterPosts('beginner', this)">مبتدئين</button>
+        </div>
+        <button class="btn" onclick="openModal()">+ منشور جديد</button>
+      </div>
+    </div>
+    <div class="layout">
+      <div class="posts-list" id="postsList"></div>
+      <div class="detail-panel" id="detailPanel">
+        <div class="empty">👈 اختر منشوراً لعرض التفاصيل</div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <h2>✍️ منشور جديد</h2>
+      <div class="field">
+        <label>العنوان</label>
+        <input type="text" id="newTitle" placeholder="عنوان المنشور..." />
+      </div>
+      <div class="field">
+        <label>الفئة</label>
+        <select id="newCategory">
+          <option value="general">عام</option>
+          <option value="beginner">مبتدئين</option>
+          <option value="python">Python</option>
+          <option value="javascript">JavaScript</option>
+          <option value="c">C</option>
+          <option value="cpp">C++</option>
+          <option value="html_css">HTML/CSS</option>
+          <option value="sql">SQL</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>المحتوى</label>
+        <textarea id="newContent" placeholder="اكتب منشورك هنا..."></textarea>
+      </div>
+      <div class="field">
+        <label>اسمك</label>
+        <input type="text" id="newAuthor" placeholder="اسمك..." />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-outline" onclick="closeModal()">إلغاء</button>
+        <button class="btn" onclick="addPost()" style="flex:1">نشر</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let posts = JSON.parse(localStorage.getItem('codeegy_posts') || 'null') || [
+      { id: 1, title: 'مرحباً بالجميع في منتدى SAGITTARIUS!', content: 'هذا المنتدى مكان لتبادل المعرفة والأسئلة البرمجية. اطرح سؤالك وساعد غيرك!', category: 'general', author: 'Admin', date: '2025-01-01', comments: [] },
+      { id: 2, title: 'نصائح للمبتدئين في البرمجة', content: 'تعلم لغة واحدة أولاً. مارس كل يوم. ابني مشاريع حقيقية ولا تخاف من الأخطاء!', category: 'beginner', author: 'Admin', date: '2025-01-02', comments: [] },
+      { id: 3, title: 'Python vs JavaScript - أيهما أتعلم أولاً؟', content: 'Python أسهل للمبتدئين وممتازة للذكاء الاصطناعي. JavaScript ضرورية لتطوير الويب. نصيحتي: ابدأ بـ Python.', category: 'general', author: 'Admin', date: '2025-01-03', comments: [] }
+    ];
+    let activeFilter = 'all';
+    let activeId = null;
+
+    function getFiltered() {
+      if (activeFilter === 'all') return posts;
+      return posts.filter(p => p.category === activeFilter);
+    }
+
+    function render() {
+      const list = document.getElementById('postsList');
+      const filtered = getFiltered();
+      if (!filtered.length) {
+        list.innerHTML = '<div class="empty">لا توجد منشورات في هذه الفئة</div>';
+        return;
+      }
+      list.innerHTML = filtered.map(p => `
+        <div class="post-card ${activeId === p.id ? 'active' : ''}" onclick="openPost(${p.id})">
+          <div class="post-header">
+            <div class="avatar">${(p.author||'م')[0]}</div>
+            <div class="post-meta">
+              <h3>${p.title}</h3>
+              <div class="author">${p.author || 'مجهول'} · ${p.date || ''}</div>
+            </div>
+          </div>
+          <div class="post-body">${p.content}</div>
+          <span class="badge">${p.category}</span>
+        </div>
+      `).join('');
+    }
+
+    function openPost(id) {
+      activeId = id;
+      render();
+      const post = posts.find(p => p.id === id);
+      const panel = document.getElementById('detailPanel');
+      panel.innerHTML = `
+        <h2>${post.title}</h2>
+        <div style="font-size:12px;color:#64748b;margin-bottom:12px;">${post.author || 'مجهول'} · ${post.date || ''}</div>
+        <div class="detail-content">${post.content}</div>
+        <div class="comments-section">
+          <h3>💬 التعليقات (${(post.comments||[]).length})</h3>
+          <div id="commentsList">${(post.comments||[]).map(c => `
+            <div class="comment">
+              <div class="c-author">${c.author}</div>
+              <div class="c-text">${c.text}</div>
+            </div>
+          `).join('') || '<p style="color:#4b5563;font-size:13px;">لا توجد تعليقات بعد</p>'}</div>
+          <textarea id="commentText" placeholder="أضف تعليقك..."></textarea>
+          <input type="text" id="commentAuthor" placeholder="اسمك..." style="margin-bottom:8px;" />
+          <button class="btn-sm" onclick="addComment(${id})">إرسال التعليق</button>
+        </div>
+      `;
+    }
+
+    function addComment(id) {
+      const text = document.getElementById('commentText').value.trim();
+      const author = document.getElementById('commentAuthor').value.trim() || 'مجهول';
+      if (!text) return;
+      const post = posts.find(p => p.id === id);
+      post.comments = post.comments || [];
+      post.comments.push({ author, text });
+      localStorage.setItem('codeegy_posts', JSON.stringify(posts));
+      openPost(id);
+    }
+
+    function filterPosts(f, btn) {
+      activeFilter = f;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    }
+
+    function openModal() { document.getElementById('modalOverlay').classList.add('open'); }
+    function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+
+    function addPost() {
+      const title = document.getElementById('newTitle').value.trim();
+      const content = document.getElementById('newContent').value.trim();
+      if (!title || !content) { alert('الرجاء ملء جميع الحقول'); return; }
+      posts.unshift({
+        id: Date.now(),
+        title,
+        content,
+        category: document.getElementById('newCategory').value,
+        author: document.getElementById('newAuthor').value || 'مجهول',
+        date: new Date().toLocaleDateString('ar'),
+        comments: []
+      });
+      localStorage.setItem('codeegy_posts', JSON.stringify(posts));
+      closeModal();
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>

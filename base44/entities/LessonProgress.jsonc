@@ -1,0 +1,86 @@
+{
+  "name": "LessonProgress",
+  "type": "object",
+  "properties": {
+    "course_id": {
+      "type": "string"
+    },
+    "lesson_id": {
+      "type": "string"
+    },
+    "sections": {
+      "type": "object",
+      "description": "Completed activity sections, e.g. { \"reading\": true, \"quiz\": true }"
+    },
+    "completed": {
+      "type": "boolean",
+      "default": false,
+      "description": "True once every required section is complete"
+    },
+    "percent": {
+      "type": "number",
+      "default": 0
+    },
+    "video_position": {
+      "type": "number",
+      "default": 0,
+      "description": "Last watched second, used to resume"
+    }
+  },
+  "required": [
+    "course_id",
+    "lesson_id"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

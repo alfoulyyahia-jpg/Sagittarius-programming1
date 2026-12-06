@@ -1,0 +1,115 @@
+{
+  "name": "Submission",
+  "type": "object",
+  "properties": {
+    "problem_id": {
+      "type": "string"
+    },
+    "problem_title": {
+      "type": "string",
+      "description": "Title snapshot"
+    },
+    "course_id": {
+      "type": "string"
+    },
+    "course_key": {
+      "type": "string"
+    },
+    "lesson_id": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "source_code": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "accepted",
+        "wrong_answer",
+        "compilation_error",
+        "runtime_error",
+        "time_limit",
+        "running",
+        "judge_unavailable"
+      ],
+      "enumColors": [
+        "green",
+        "red",
+        "red",
+        "red",
+        "yellow",
+        "blue",
+        "gray"
+      ],
+      "default": "running"
+    },
+    "passed_tests": {
+      "type": "number",
+      "default": 0
+    },
+    "total_tests": {
+      "type": "number",
+      "default": 0
+    },
+    "time_ms": {
+      "type": "number"
+    },
+    "memory_kb": {
+      "type": "number",
+      "description": "Reported only when the runner exposes memory usage"
+    },
+    "detail": {
+      "type": "object",
+      "description": "Per-case verdicts; hidden cases expose pass/fail only"
+    },
+    "ai_feedback": {
+      "type": "string",
+      "description": "Coach feedback generated after the verdict"
+    }
+  },
+  "required": [
+    "problem_id",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

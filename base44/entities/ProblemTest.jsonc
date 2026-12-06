@@ -1,0 +1,53 @@
+{
+  "name": "ProblemTest",
+  "type": "object",
+  "properties": {
+    "problem_id": {
+      "type": "string",
+      "description": "Problem this case verifies"
+    },
+    "input": {
+      "type": "string",
+      "description": "stdin payload sent to the sandbox"
+    },
+    "expected_hash": {
+      "type": "string",
+      "description": "SHA-256 of the normalised expected stdout. The answer itself is never stored in clear text."
+    },
+    "is_hidden": {
+      "type": "boolean",
+      "default": true,
+      "description": "Hidden cases expose only pass/fail, never the expected output"
+    },
+    "order": {
+      "type": "number",
+      "description": "Execution order"
+    },
+    "label": {
+      "type": "string",
+      "description": "Optional case label"
+    }
+  },
+  "required": [
+    "problem_id",
+    "expected_hash"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
