@@ -1,0 +1,266 @@
+export default {
+  key: 'javascript',
+  language: 'javascript',
+  accent: 'from-yellow-500 to-orange-500',
+  title: { en: 'JavaScript', ar: 'جافاسكريبت' },
+  tagline: {
+    en: 'The language of the web: values, functions, the DOM, async work and modern patterns.',
+    ar: 'لغة الويب: القيم والدوال وDOM والعمل غير المتزامن والأنماط الحديثة.',
+  },
+  levels: [
+    {
+      key: 'beginner',
+      title: { en: 'Beginner', ar: 'مبتدئ' },
+      summary: { en: 'Values, operators and branches.', ar: 'القيم والعوامل والفروع.' },
+      modules: [
+        {
+          key: 'js-m1',
+          title: { en: 'Language basics', ar: 'أساسيات اللغة' },
+          theory: {
+            en: 'JavaScript runs in every browser, so feedback is immediate. It is dynamically typed: the value carries the type, and `const` stops accidental rebinding.',
+            ar: 'جافاسكريبت تعمل في كل متصفح، لذا التغذية الراجعة فورية. نوعها ديناميكي: القيمة تحمل نوعها، و\`const\` تمنع إعادة الإسناد العرضي.',
+          },
+          lessons: [
+            {
+              id: 'js-b1-l1', minutes: 20,
+              title: { en: 'let, const and types', ar: 'let وconst والأنواع' },
+              objectives: { en: ['Choose between let and const', 'Check a value type with typeof'], ar: ['الاختيار بين let وconst', 'فحص نوع القيمة بـ typeof'] },
+              body: {
+                en: '`const` prevents rebinding but objects it points to can still change. `typeof` returns a string, and `typeof null` is famously `"object"`.',
+                ar: '\`const\` تمنع إعادة الإسناد لكن الكائن المشار إليه يبقى قابلاً للتعديل. \`typeof\` يعيد نصاً، و\`typeof null\` تساوي \`"object"\` وهذا سلوك معروف.',
+              },
+              example: { code: 'const n = 5;\nconsole.log(typeof n, typeof "hi");', output: 'number string' },
+              mistakes: { en: 'Using `const` for a value you reassign throws a TypeError at runtime.', ar: 'استخدام \`const\` لقيمة تُعاد كتابتها يرفع TypeError عند التشغيل.' },
+              video: 'javascript let const tutorial',
+            },
+            {
+              id: 'js-b1-l2', minutes: 25,
+              title: { en: 'Equality and truthiness', ar: 'المساواة والقيم الصحيحة' },
+              objectives: { en: ['Know why === is preferred', 'Predict truthy and falsy values'], ar: ['معرفة سبب تفضيل ===', 'توقّع القيم الصحيحة والخاطئة'] },
+              body: {
+                en: '`==` coerces types, so `"5" == 5` is true. `===` compares type and value, which is why almost all code uses it. Falsy values: `0`, `""`, `null`, `undefined`, `NaN`, `false`.',
+                ar: '\`==\` يحوّل الأنواع، لذا \`"5" == 5\` صحيحة. \`===\` يقارن النوع والقيمة معاً، ولهذا يُستخدم غالباً. القيم التي تُعدّ خاطئة: \`0\` و\`""\` و\`null\` و\`undefined\` و\`NaN\` و\`false\`.',
+              },
+              example: { code: 'console.log("5" == 5, "5" === 5);', output: 'true false' },
+              mistakes: { en: 'Comparing with `==` hides type bugs that surface much later.', ar: 'المقارنة بـ\`==\` تخفي أخطاء الأنواع التي تظهر لاحقاً.' },
+              video: 'javascript double vs triple equals',
+            },
+            {
+              id: 'js-b1-l3', minutes: 25,
+              title: { en: 'if, ternary and switch', ar: 'if والثلاثي وswitch' },
+              objectives: { en: ['Branch on conditions', 'Return a value from a ternary'], ar: ['التفرع حسب الشروط', 'إرجاع قيمة من التعبير الثلاثي'] },
+              body: {
+                en: 'A ternary is an expression, so it can be assigned. `switch` compares with `===` and needs `break` to stop fall-through.',
+                ar: 'التعبير الثلاثي يعطي قيمة، لذا يمكن إسناده. \`switch\` يقارن بـ\`===\` ويحتاج \`break\` لمنع السقوط للحالة التالية.',
+              },
+              example: { code: 'const n = 3;\nconsole.log(n % 2 === 0 ? "even" : "odd");', output: 'odd' },
+              mistakes: { en: 'Forgetting `break` runs the following cases too.', ar: 'نسيان \`break\` ينفّذ الحالات التالية أيضاً.' },
+              video: 'javascript ternary switch statement',
+            },
+          ],
+          quiz: [
+            { q: { en: 'What is `typeof []`?', ar: 'ما ناتج \`typeof []\`؟' }, o: [['array', 'array'], ['object', 'object'], ['list', 'list']], a: 1, e: { en: 'Arrays are objects in JavaScript.', ar: 'المصفوفات كائنات في جافاسكريبت.' } },
+            { q: { en: 'Which comparison avoids coercion?', ar: 'أي مقارنة تتجنب تحويل النوع؟' }, o: [['==', '=='], ['===', '==='], ['!=', '!=']], a: 1, e: { en: 'Strict equality compares type and value.', ar: 'المساواة الصارمة تقارن النوع والقيمة.' } },
+          ],
+          problems: ['js-p1'],
+        },
+      ],
+    },
+    {
+      key: 'elementary',
+      title: { en: 'Elementary', ar: 'أساسي' },
+      summary: { en: 'Arrays and loops.', ar: 'المصفوفات والحلقات.' },
+      modules: [
+        {
+          key: 'js-m2',
+          title: { en: 'Collections in practice', ar: 'المجموعات عملياً' },
+          theory: {
+            en: 'Arrays are the workhorse of JavaScript. Modern code favours `map`, `filter` and `reduce` over manual index loops because intent stays visible.',
+            ar: 'المصفوفات هي أداة العمل الأساسية. الكود الحديث يفضّل \`map\` و\`filter\` و\`reduce\` على حلقات الفهارس اليدوية لأن النية تبقى واضحة.',
+          },
+          lessons: [
+            {
+              id: 'js-b2-l1', minutes: 25,
+              title: { en: 'map, filter, reduce', ar: 'map وfilter وreduce' },
+              objectives: { en: ['Transform and select items', 'Aggregate a list to one value'], ar: ['تحويل العناصر واختيارها', 'تجميع قائمة في قيمة واحدة'] },
+              body: { en: '`map` transforms every item, `filter` keeps some, `reduce` folds to one value. None of them change the original array.', ar: '\`map\` تحوّل كل عنصر، و\`filter\` تحتفظ ببعضها، و\`reduce\` تطوي القائمة إلى قيمة واحدة. لا تغيّر أي منها المصفوفة الأصلية.' },
+              example: { code: 'const n = [1,2,3,4];\nconsole.log(n.filter(x => x % 2 === 0).map(x => x * 10));', output: '[20, 40]' },
+              mistakes: { en: 'Forgetting `return` inside a `reduce` callback leaves the accumulator undefined.', ar: 'نسيان \`return\` داخل \`reduce\` يترك المجمّع بدون قيمة.' },
+              video: 'javascript map filter reduce explained',
+            },
+            {
+              id: 'js-b2-l2', minutes: 25,
+              title: { en: 'for, for...of and objects', ar: 'for وfor...of والكائنات' },
+              objectives: { en: ['Iterate arrays and object keys', 'Access properties safely'], ar: ['التكرار على المصفوفات ومفاتيح الكائنات', 'الوصول الآمن للخصائص'] },
+              body: { en: '`for...of` walks values, `for...in` walks keys (including inherited ones). Optional chaining `obj?.a?.b` avoids a crash on a missing branch.', ar: '\`for...of\` يمر على القيم، و\`for...in\` يمر على المفاتيح. التسلسل الاختياري \`obj?.a?.b\` يمنع الانهيار عند غياب فرع.' },
+              example: { code: 'const u = { name: "Ada" };\nconsole.log(u?.age ?? "n/a");', output: 'n/a' },
+              mistakes: { en: 'Using `for...in` on arrays yields string indexes, not values.', ar: 'استخدام \`for...in\` مع المصفوفات يعطي فهارس نصية وليس قيماً.' },
+              video: 'javascript for of vs for in',
+            },
+            {
+              id: 'js-b2-l3', minutes: 30,
+              title: { en: 'Functions and arrow syntax', ar: 'الدوال وصيغة السهم' },
+              objectives: { en: ['Declare and call functions', 'Know when arrow functions differ'], ar: ['تعريف الدوال واستدعاؤها', 'معرفة اختلاف دوال السهم'] },
+              body: { en: 'Arrow functions are shorter and keep the outer `this`. That makes them ideal for callbacks, and wrong for methods that need their own `this`.', ar: 'دوال السهم أقصر وتحتفظ بـ\`this\` الخارجي. لذلك تناسب التمريرات (callbacks) ولا تناسب الدوال التي تحتاج \`this\` خاصاً بها.' },
+              example: { code: 'const add = (a, b) => a + b;\nconsole.log(add(2, 3));', output: '5' },
+              mistakes: { en: 'An arrow with a block body needs an explicit `return`.', ar: 'دالة السهم بجسم كتلة تحتاج \`return\` صريحاً.' },
+              video: 'javascript arrow functions vs regular',
+            },
+          ],
+          quiz: [
+            { q: { en: 'Which method keeps only matching items?', ar: 'أي دالة تحتفظ بالعناصر المطابقة فقط؟' }, o: [['map', 'map'], ['filter', 'filter'], ['reduce', 'reduce']], a: 1, e: { en: '`filter` returns the subset that passes.', ar: '\`filter\` تعيد المجموعة التي تحقق الشرط.' } },
+            { q: { en: '`obj?.x` prevents…', ar: '\`obj?.x\` تمنع…' }, o: [['a syntax error', 'خطأ صيغة'], ['a crash on null', 'الانهيار عند null'], ['a loop', 'حلقة']], a: 1, e: { en: 'Optional chaining short-circuits on null/undefined.', ar: 'التسلسل الاختياري يتوقف عند null أو undefined.' } },
+          ],
+          problems: ['js-p2'],
+        },
+      ],
+    },
+    {
+      key: 'intermediate',
+      title: { en: 'Intermediate', ar: 'متوسط' },
+      summary: { en: 'The DOM and events.', ar: 'DOM والأحداث.' },
+      modules: [
+        {
+          key: 'js-m3',
+          title: { en: 'Pages that respond', ar: 'صفحات تتفاعل' },
+          theory: {
+            en: 'The DOM is a live tree of the page. JavaScript reads it, changes it, and reacts to events. Every interactive website is built on these three actions.',
+            ar: 'DOM شجرة حيّة للصفحة. جافاسكريبت تقرأها وتغيّرها وتتفاعل مع الأحداث. كل موقع تفاعلي مبني على هذه الأفعال الثلاثة.',
+          },
+          lessons: [
+            {
+              id: 'js-b3-l1', minutes: 30,
+              title: { en: 'Selecting and changing elements', ar: 'اختيار العناصر وتغييرها' },
+              objectives: { en: ['Query the DOM', 'Update text and classes'], ar: ['الاستعلام من DOM', 'تحديث النص والفئات'] },
+              body: { en: '`querySelector` returns the first match. Change `textContent` for text and `classList` for styling — never build HTML from raw user input.', ar: '\`querySelector\` يعيد أول تطابق. غيّر \`textContent\` للنص و\`classList\` للتنسيق، ولا تبنِ HTML من مدخلات المستخدم مباشرة.' },
+              example: { code: 'const el = document.querySelector("h1");\nel.textContent = "Hi";', output: 'the heading now reads Hi' },
+              mistakes: { en: 'Running the script before the element exists gives null.', ar: 'تشغيل السكربت قبل وجود العنصر يعطي null.' },
+              video: 'javascript dom querySelector textContent',
+            },
+            {
+              id: 'js-b3-l2', minutes: 30,
+              title: { en: 'Events and event objects', ar: 'الأحداث وكائن الحدث' },
+              objectives: { en: ['Listen for a click', 'Read data from the event'], ar: ['الاستماع للنقر', 'قراءة البيانات من الحدث'] },
+              body: { en: '`addEventListener` binds behaviour without overwriting other handlers. The handler receives an event with `target` — the element that fired it.', ar: '\`addEventListener\` يربط السلوك دون إلغاء معالجات أخرى. يستقبل المعالج حدثاً يحتوي \`target\` وهو العنصر الذي أطلق الحدث.' },
+              example: { code: 'btn.addEventListener("click", (e) => {\n  console.log(e.target.tagName);\n});', output: 'BUTTON' },
+              mistakes: { en: 'Calling the handler directly instead of passing a reference fires it immediately.', ar: 'استدعاء المعالج مباشرة بدل تمرير مرجع له يجعله ينفّذ فوراً.' },
+              video: 'javascript addEventListener event object',
+            },
+            {
+              id: 'js-b3-l3', minutes: 35,
+              title: { en: 'Forms and validation', ar: 'النماذج والتحقق' },
+              objectives: { en: ['Read input values', 'Block invalid submissions'], ar: ['قراءة قيم المدخلات', 'منع الإرسال غير الصالح'] },
+              body: { en: 'Prevent the default submit with `e.preventDefault()`, validate, then act. Client validation improves experience but server validation is what protects data.', ar: 'أوقف الإرسال الافتراضي بـ\`e.preventDefault()\` ثم تحقق ثم نفّذ. التحقق في الواجهة يحسّن التجربة، لكن التحقق في الخادم هو ما يحمي البيانات.' },
+              example: { code: 'form.addEventListener("submit", (e) => {\n  e.preventDefault();\n  if (!input.value.trim()) return;\n});', output: 'empty input is refused' },
+              mistakes: { en: 'Trusting client-side checks alone lets invalid data through.', ar: 'الثقة في تحقق الواجهة فقط تسمح بمرور بيانات غير صالحة.' },
+              video: 'javascript form validation preventDefault',
+            },
+          ],
+          quiz: [
+            { q: { en: 'Which returns the first matching element?', ar: 'أي دالة تعيد أول عنصر مطابق؟' }, o: [['querySelector', 'querySelector'], ['querySelectorAll', 'querySelectorAll'], ['getElements', 'getElements']], a: 0, e: { en: '`querySelectorAll` returns all matches.', ar: '\`querySelectorAll\` تعيد كل التطابقات.' } },
+            { q: { en: 'What stops a form from reloading the page?', ar: 'ما الذي يمنع إعادة تحميل الصفحة عند إرسال النموذج؟' }, o: [['return true', 'return true'], ['e.preventDefault()', 'e.preventDefault()'], ['form.reset()', 'form.reset()']], a: 1, e: { en: 'It cancels the browser default action.', ar: 'يلغي السلوك الافتراضي للمتصفح.' } },
+          ],
+          problems: ['js-p3'],
+        },
+      ],
+    },
+    {
+      key: 'upper_intermediate',
+      title: { en: 'Upper-Intermediate', ar: 'فوق المتوسط' },
+      summary: { en: 'Async JavaScript and APIs.', ar: 'غير المتزامن وواجهات البيانات.' },
+      modules: [
+        {
+          key: 'js-m4',
+          title: { en: 'Working with time and networks', ar: 'التعامل مع الوقت والشبكة' },
+          theory: {
+            en: 'JavaScript never blocks: slow work is scheduled and the result arrives in a callback or promise. Promises make that flow readable with async/await.',
+            ar: 'جافاسكريبت لا تحجب التنفيذ: العمل البطيء يُجدول وتصل نتيجته عبر دالة أو وعد (Promise). الوعود تجعل التدفق مقروءاً باستخدام async/await.',
+          },
+          lessons: [
+            {
+              id: 'js-b4-l1', minutes: 30,
+              title: { en: 'Promises and async/await', ar: 'الوعود وasync/await' },
+              objectives: { en: ['Await a promise', 'Handle rejection'], ar: ['انتظار وعد', 'معالجة الرفض'] },
+              body: { en: '`await` pauses only the current async function. `try/catch` around it handles rejection the same way it handles thrown errors.', ar: '\`await\` يوقف الدالة غير المتزامنة الحالية فقط. \`try/catch\` حوله يعالج الرفض كما يعالج الأخطاء المرمية.' },
+              example: { code: 'async function load() {\n  try {\n    const r = await fetch("/api/x");\n    return await r.json();\n  } catch (e) { return null; }\n}', output: 'returns parsed JSON or null' },
+              mistakes: { en: 'Forgetting `await` gives you a pending Promise instead of the data.', ar: 'نسيان \`await\` يعطيك وعداً معلّقاً بدل البيانات.' },
+              video: 'javascript async await promises tutorial',
+            },
+            {
+              id: 'js-b4-l2', minutes: 35,
+              title: { en: 'Fetching and error states', ar: 'الجلب وحالات الخطأ' },
+              objectives: { en: ['Check response.ok', 'Show loading and error states'], ar: ['فحص response.ok', 'إظهار حالات التحميل والخطأ'] },
+              body: { en: '`fetch` only rejects on network failure; a 404 still resolves. Always check `res.ok` before parsing, and design the UI for loading, empty and error.', ar: '\`fetch\` يرفض فقط عند فشل الشبكة، أما 404 فيُعد نجاحاً. افحص \`res.ok\` قبل القراءة، وصمّم الواجهة لتحميل وفارغ وخطأ.' },
+              example: { code: 'const res = await fetch(url);\nif (!res.ok) throw new Error(res.status);', output: 'throws on 4xx and 5xx' },
+              mistakes: { en: 'Assuming every response has JSON body breaks on empty 204 replies.', ar: 'افتراض أن كل استجابة تحتوي JSON يفشل مع ردود 204 الفارغة.' },
+              video: 'javascript fetch response ok error handling',
+            },
+            {
+              id: 'js-b4-l3', minutes: 30,
+              title: { en: 'Modules and imports', ar: 'الوحدات والاستيراد' },
+              objectives: { en: ['Split code into modules', 'Use named and default exports'], ar: ['تقسيم الكود إلى وحدات', 'استخدام التصدير المسمّى والافتراضي'] },
+              body: { en: '`export` makes a value importable; `import` pulls it in. Modules share nothing implicitly, which removes a whole class of hidden global bugs.', ar: '\`export\` يجعل القيمة قابلة للاستيراد، و\`import\` يجلبها. الوحدات لا تتشارك شيئاً ضمنياً، وهذا يلغي فئة كاملة من أخطاء المتغيرات العامة.' },
+              example: { code: '// math.js\nexport const double = n => n * 2;\n// app.js\nimport { double } from "./math.js";', output: 'double(4) === 8' },
+              mistakes: { en: 'A default import uses any name you choose; a named import must match exactly.', ar: 'الاستيراد الافتراضي يقبل أي اسم، أما المسمّى فيجب أن يطابق تماماً.' },
+              video: 'javascript es modules import export',
+            },
+          ],
+          quiz: [
+            { q: { en: '`fetch` rejects only when…', ar: '\`fetch\` يرفض فقط عندما…' }, o: [['status is 404', 'الحالة 404'], ['the network fails', 'تفشل الشبكة'], ['body is empty', 'يكون الجسم فارغاً']], a: 1, e: { en: 'HTTP errors still resolve.', ar: 'أخطاء HTTP تُعد نجاحاً تقنياً.' } },
+            { q: { en: 'Missing `await` gives you a…', ar: 'نسيان \`await\` يعطيك…' }, o: [['value', 'قيمة'], ['pending Promise', 'وعداً معلّقاً'], ['error', 'خطأ']], a: 1, e: { en: 'The promise has not resolved yet.', ar: 'الوعد لم يكتمل بعد.' } },
+          ],
+          problems: ['js-p4'],
+        },
+      ],
+    },
+    {
+      key: 'advanced',
+      title: { en: 'Advanced', ar: 'متقدم' },
+      summary: { en: 'Closures, immutability and performance.', ar: 'الإغلاقات والثبات والأداء.' },
+      modules: [
+        {
+          key: 'js-m5',
+          title: { en: 'The engine in practice', ar: 'المحرك عملياً' },
+          theory: {
+            en: 'Closures, `this` and the event loop explain most "mysterious" JavaScript bugs. Understanding them turns guessing into reasoning.',
+            ar: 'الإغلاقات و\`this\` وحلقة الأحداث تفسّر أغلب أخطاء جافاسكريبت "الغامضة". فهمها يحوّل التخمين إلى استدلال.',
+          },
+          lessons: [
+            {
+              id: 'js-b5-l1', minutes: 35,
+              title: { en: 'Closures and scope', ar: 'الإغلاقات والنطاق' },
+              objectives: { en: ['Explain what a closure captures', 'Avoid loop-variable surprises'], ar: ['شرح ما تحتفظ به الإغلاقة', 'تجنّب مفاجآت متغير الحلقة'] },
+              body: { en: 'A closure keeps the variables of the scope where it was created. A function defined in a loop shares that scope unless each iteration creates a new binding with `let`.', ar: 'الإغلاقة تحتفظ بمتغيرات النطاق الذي أُنشئت فيه. الدالة داخل حلقة تشارك النطاق نفسه إلا إذا أنشأت كل دورة ارتباطاً جديداً باستخدام \`let\`.' },
+              example: { code: 'const fns = [];\nfor (let i = 0; i < 3; i++) fns.push(() => i);\nconsole.log(fns.map(f => f()));', output: '[0, 1, 2]' },
+              mistakes: { en: 'Using `var` in the loop makes every function print the final value.', ar: 'استخدام \`var\` في الحلقة يجعل كل الدوال تطبع القيمة الأخيرة.' },
+              video: 'javascript closures explained',
+            },
+            {
+              id: 'js-b5-l2', minutes: 35,
+              title: { en: 'Immutable updates', ar: 'التحديث غير القابل للتغيير' },
+              objectives: { en: ['Copy before updating state', 'Update nested structures safely'], ar: ['النسخ قبل تحديث الحالة', 'تحديث البنى المتداخلة بأمان'] },
+              body: { en: 'React and modern apps compare references. Mutating an array in place keeps the same reference and the UI never re-renders; spread into a new object instead.', ar: 'React والتطبيقات الحديثة تقارن المراجع. تعديل المصفوفة في مكانها يبقي المرجع نفسه فلا تتحدث الواجهة، استخدم النسخ إلى كائن جديد.' },
+              example: { code: 'const next = { ...state, count: state.count + 1 };', output: 'a new object, previous state untouched' },
+              mistakes: { en: '`arr.push(x)` changes the array without changing its reference.', ar: '\`arr.push(x)\` تعدّل المصفوفة دون تغيير مرجعها.' },
+              video: 'javascript immutable update spread pattern',
+            },
+            {
+              id: 'js-b5-l3', minutes: 40,
+              title: { en: 'Debounce and the event loop', ar: 'تأخير الأحداث وحلقة الأحداث' },
+              objectives: { en: ['Explain why long tasks freeze the UI', 'Debounce expensive handlers'], ar: ['توضيح سبب تجميد المهام الطويلة للواجهة', 'تأخير المعالجات المكلفة'] },
+              body: { en: 'The event loop runs one task at a time, so a long loop blocks painting. Debounce collapses bursts of events into one call, keeping typing smooth.', ar: 'حلقة الأحداث تنفّذ مهمة واحدة في كل مرة، فالحلقة الطويلة تجمّد الرسم. التأخير (debounce) يجمع دفعة الأحداث في استدعاء واحد ويبقي الكتابة سلسة.' },
+              example: { code: 'let t;\nconst debounce = (fn, ms = 300) => (...a) => {\n  clearTimeout(t);\n  t = setTimeout(() => fn(...a), ms);\n};', output: 'one call per quiet period' },
+              mistakes: { en: 'Debouncing with a fresh timer variable each call cancels nothing.', ar: 'استخدام متغير مؤقت جديد في كل استدعاء لا يلغي أي شيء.' },
+              video: 'javascript debounce event loop explained',
+            },
+          ],
+          quiz: [
+            { q: { en: 'A closure remembers…', ar: 'الإغلاقة تتذكر…' }, o: [['only globals', 'المتغيرات العامة فقط'], ['its creation scope', 'نطاق إنشائها'], ['nothing', 'لا شيء']], a: 1, e: { en: 'It keeps the variables of its defining scope.', ar: 'تحتفظ بمتغيرات النطاق الذي عُرّفت فيه.' } },
+            { q: { en: 'Mutating state in place usually…', ar: 'تعديل الحالة في مكانها عادةً…' }, o: [['skips re-render', 'يمنع إعادة الرسم'], ['doubles speed', 'يضاعف السرعة'], ['throws', 'يرفع خطأ']], a: 0, e: { en: 'The reference is unchanged.', ar: 'لأن المرجع لم يتغير.' } },
+          ],
+          problems: ['js-p4'],
+        },
+      ],
+    },
+  ],
+};

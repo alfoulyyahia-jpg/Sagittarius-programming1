@@ -1,0 +1,252 @@
+export default {
+  key: 'figma',
+  language: 'figma',
+  accent: 'from-purple-600 to-pink-500',
+  title: { en: 'Figma UI/UX Design', ar: 'تصميم الواجهات بـ Figma' },
+  tagline: {
+    en: 'Design interfaces people can actually use: layout, systems, prototyping and handoff.',
+    ar: 'صمّم واجهات قابلة للاستخدام فعلاً: التخطيط والأنظمة والنماذج الأولية والتسليم للمطورين.',
+  },
+  levels: [
+    {
+      key: 'beginner',
+      title: { en: 'Beginner', ar: 'مبتدئ' },
+      summary: { en: 'Frames, shapes and hierarchy.', ar: 'الإطارات والأشكال والتراتب.' },
+      modules: [
+        {
+          key: 'fig-m1',
+          title: { en: 'The canvas', ar: 'مساحة العمل' },
+          theory: {
+            en: 'Figma organizes everything into frames. A frame is a container you can constrain, clip and export — the equivalent of a screen or a component boundary.',
+            ar: 'ينظّم Figma كل شيء في إطارات (frames). الإطار حاوية يمكن تقييدها وقصّها وتصديرها، وهو مكافئ للشاشة أو حدود المكوّن.',
+          },
+          lessons: [
+            {
+              id: 'fig-b1-l1', minutes: 20,
+              title: { en: 'Frames, groups and constraints', ar: 'الإطارات والمجموعات والقيود' },
+              objectives: { en: ['Create a screen frame', 'Pin elements with constraints'], ar: ['إنشاء إطار شاشة', 'تثبيت العناصر بالقيود'] },
+              body: { en: 'Groups hug their contents; frames define a boundary. Constraints decide where a child sits when the frame resizes, which is the first step toward responsive design.', ar: 'المجموعات تلتف حول محتواها، أما الإطارات فتحدد حدوداً. القيود تحدد موضع العنصر عند تغيير حجم الإطار، وهي أول خطوة نحو تصميم متجاوب.' },
+              example: { code: 'Frame 375×812 (phone) → pin header top, bottom nav bottom', output: 'a layout that adapts when the frame height changes' },
+              mistakes: { en: 'Designing without a fixed frame size makes every later measurement meaningless.', ar: 'التصميم دون مقاس إطار ثابت يجعل كل قياس لاحق بلا معنى.' },
+              video: 'figma frames groups constraints tutorial',
+            },
+            {
+              id: 'fig-b1-l2', minutes: 20,
+              title: { en: 'Alignment and spacing', ar: 'المحاذاة والمسافات' },
+              objectives: { en: ['Align to a consistent grid', 'Use equal spacing'], ar: ['المحاذاة لشبكة متسقة', 'استخدام مسافات متساوية'] },
+              body: { en: 'Use an 8-point spacing scale (8, 16, 24, 32). Consistent spacing reads as intentional design; random gaps read as an accident.', ar: 'استخدم مقياس مسافات من مضاعفات 8 (8، 16، 24، 32). المسافات المتسقة تُقرأ كتصميم مقصود، والفراغات العشوائية تُقرأ كخطأ.' },
+              example: { code: 'Padding 24 · gap 16 · section spacing 48', output: 'a predictable vertical rhythm' },
+              mistakes: { en: 'Using 13px, 15px, 17px spacing creates invisible noise.', ar: 'استخدام مسافات 13 و15 و17 بكسل يُنشئ تشويشاً غير مرئي.' },
+              video: 'figma 8 point spacing grid system',
+            },
+            {
+              id: 'fig-b1-l3', minutes: 25,
+              title: { en: 'Visual hierarchy', ar: 'التراتب البصري' },
+              objectives: { en: ['Make one thing clearly primary', 'Use size, weight and contrast'], ar: ['جعل عنصر واحد أساسياً بوضوح', 'استخدام الحجم والوزن والتباين'] },
+              body: { en: 'The user must know where to look within one second. Pick one primary action per screen and make every other element quieter.', ar: 'يجب أن يعرف المستخدم أين ينظر خلال ثانية. اختر إجراءً أساسياً واحداً لكل شاشة واجعل بقية العناصر أهدأ.' },
+              example: { code: 'H1 32/700 · body 16/400 · secondary 14/500 muted', output: 'a screen with one obvious focal point' },
+              mistakes: { en: 'Making every element bold removes hierarchy entirely.', ar: 'جعل كل العناصر عريضة يلغي التراتب تماماً.' },
+              video: 'ui design visual hierarchy principles',
+            },
+          ],
+          quiz: [
+            { q: { en: 'What defines a screen boundary?', ar: 'ما الذي يحدد حدود الشاشة؟' }, o: [['group', 'group'], ['frame', 'frame'], ['slice', 'slice']], a: 1, e: { en: 'A frame clips and exports.', ar: 'الإطار يقص ويصدّر.' } },
+            { q: { en: 'A consistent spacing scale is usually…', ar: 'مقياس المسافات المتسق عادةً…' }, o: [['multiples of 8', 'مضاعفات 8'], ['random', 'عشوائي'], ['multiples of 3', 'مضاعفات 3']], a: 0, e: { en: '8-point grids are standard.', ar: 'شبكة الثمانية معيار شائع.' } },
+          ],
+        },
+      ],
+    },
+    {
+      key: 'elementary',
+      title: { en: 'Elementary', ar: 'أساسي' },
+      summary: { en: 'Components and styles.', ar: 'المكونات والأنماط.' },
+      modules: [
+        {
+          key: 'fig-m2',
+          title: { en: 'Design once, reuse everywhere', ar: 'صمّم مرة واستخدم دائماً' },
+          theory: {
+            en: 'Components are the design equivalent of functions: change the master and every instance updates. Styles hold colour and text tokens separately.',
+            ar: 'المكونات مكافئ الدوال في التصميم: عدّل الأصل فتتحدث كل النسخ. والأنماط تحمل رموز الألوان والنصوص بشكل منفصل.',
+          },
+          lessons: [
+            {
+              id: 'fig-b2-l1', minutes: 25,
+              title: { en: 'Components and instances', ar: 'المكونات والنسخ' },
+              objectives: { en: ['Create a component', 'Override text without detaching'], ar: ['إنشاء مكوّن', 'تعديل النص دون فصل النسخة'] },
+              body: { en: 'Instances inherit the master’s structure and styling. Text and images can be overridden per instance; keep everything else linked so a fix propagates.', ar: 'النسخ ترث بنية الأصل وتنسيقه. يمكن تجاوز النص والصور لكل نسخة، وأبقِ الباقي مرتبطاً لينتشر الإصلاح.' },
+              example: { code: 'Button master → 12 instances, label overridden each time', output: 'one shape change updates all buttons' },
+              mistakes: { en: 'Detaching instances early creates twelve buttons to maintain.', ar: 'فصل النسخ مبكراً يُنشئ اثني عشر زراً تحتاج صيانة.' },
+              video: 'figma components instances tutorial',
+            },
+            {
+              id: 'fig-b2-l2', minutes: 25,
+              title: { en: 'Colour and text styles', ar: 'أنماط الألوان والنصوص' },
+              objectives: { en: ['Define semantic colour styles', 'Name text styles by role'], ar: ['تعريف أنماط لونية دلالية', 'تسمية أنماط النص بالدور'] },
+              body: { en: 'Name tokens by role (`text/primary`, `surface/raised`) not by colour, so a theme change does not leave you with "blue" that is now green.', ar: 'سمِّ الرموز بالدور (\`text/primary\` و\`surface/raised\`) لا باللون، حتى لا يبقى لديك "أزرق" صار أخضر بعد تغيير السمة.' },
+              example: { code: 'text/primary · text/muted · surface/base · border/subtle', output: 'a themeable palette' },
+              mistakes: { en: 'Raw hex values scattered across layers cannot be themed.', ar: 'قيم الألوان المتناثرة على الطبقات لا يمكن تنسيقها بسمة.' },
+              video: 'figma color styles tokens naming',
+            },
+            {
+              id: 'fig-b2-l3', minutes: 30,
+              title: { en: 'Auto layout', ar: 'التخطيط التلقائي' },
+              objectives: { en: ['Build a stack with auto layout', 'Use padding and gap'], ar: ['بناء كومة بالتخطيط التلقائي', 'استخدام الحشو والفراغ'] },
+              body: { en: 'Auto layout makes a frame behave like flexbox: content defines size, padding and gap stay consistent, and buttons grow with their label.', ar: 'التخطيط التلقائي يجعل الإطار يتصرف كـ flexbox: المحتوى يحدد الحجم، والحشو والفراغ يبقيان متسقين، وينمو الزر مع نصه.' },
+              example: { code: 'Button: auto layout · padding 12/20 · gap 8 · hug contents', output: 'a button that survives longer labels and Arabic text' },
+              mistakes: { en: 'Fixed widths break the moment a translated label is longer.', ar: 'العروض الثابتة تنكسر لحظة أن يكون النص المترجم أطول.' },
+              video: 'figma auto layout tutorial padding gap',
+            },
+          ],
+          quiz: [
+            { q: { en: 'Changing a master component updates…', ar: 'تغيير المكوّن الأصل يحدّث…' }, o: [['nothing', 'لا شيء'], ['all instances', 'كل النسخ'], ['only new copies', 'النسخ الجديدة فقط']], a: 1, e: { en: 'Instances stay linked.', ar: 'النسخ تبقى مرتبطة.' } },
+            { q: { en: 'Auto layout is closest to which CSS concept?', ar: 'التخطيط التلقائي أقرب لمفهوم CSS أي؟' }, o: [['float', 'float'], ['flexbox', 'flexbox'], ['absolute positioning', 'التحديد المطلق']], a: 1, e: { en: 'It distributes children in one direction.', ar: 'يوزع العناصر في اتجاه واحد.' } },
+          ],
+        },
+      ],
+    },
+    {
+      key: 'intermediate',
+      title: { en: 'Intermediate', ar: 'متوسط' },
+      summary: { en: 'Prototyping and real flows.', ar: 'النماذج الأولية والتدفقات الحقيقية.' },
+      modules: [
+        {
+          key: 'fig-m3',
+          title: { en: 'Flows that make sense', ar: 'تدفقات منطقية' },
+          theory: {
+            en: 'A prototype is a testable argument about how the product works. Build the flow you want to validate, not every screen you can imagine.',
+            ar: 'النموذج الأولي حجة قابلة للاختبار عن طريقة عمل المنتج. ابنِ التدفق الذي تريد التحقق منه لا كل شاشة تتخيلها.',
+          },
+          lessons: [
+            {
+              id: 'fig-b3-l1', minutes: 30,
+              title: { en: 'Wiring interactions', ar: 'ربط التفاعلات' },
+              objectives: { en: ['Link screens with triggers', 'Set smart animate for continuity'], ar: ['ربط الشاشات بالمحفزات', 'استخدام smart animate للاستمرارية'] },
+              body: { en: 'Use "on click → navigate" for movement and smart animate when an element persists across screens; matching layer names are what makes it morph.', ar: 'استخدم "on click → navigate" للتنقل وsmart animate عندما يستمر عنصر بين الشاشتين، وتطابق أسماء الطبقات هو ما يجعل الانتقال سلساً.' },
+              example: { code: 'Card (layer “avatar”) → Detail (layer “avatar”) + smart animate 300ms', output: 'the avatar glides instead of jumping' },
+              mistakes: { en: 'Different layer names prevent smart animate from matching elements.', ar: 'اختلاف أسماء الطبقات يمنع smart animate من مطابقة العناصر.' },
+              video: 'figma smart animate prototype tutorial',
+            },
+            {
+              id: 'fig-b3-l2', minutes: 30,
+              title: { en: 'States and variants', ar: 'الحالات والمتغيرات' },
+              objectives: { en: ['Create hover and disabled states', 'Switch variants in prototype'], ar: ['إنشاء حالات hover وdisabled', 'تبديل الأنماط في النموذج'] },
+              body: { en: 'A component set holds one variant per state. Real interfaces need default, hover, focus, disabled and loading — plan them before development asks.', ar: 'مجموعة المكونات تحمل نمطاً لكل حالة. الواجهات الحقيقية تحتاج default وhover وfocus وdisabled وloading، خطط لها قبل أن يطلبها المطور.' },
+              example: { code: 'Button variants: default · hover · focus · disabled · loading', output: 'every state is designed, not improvised in code' },
+              mistakes: { en: 'Designing only the happy state means engineers invent the rest.', ar: 'تصميم الحالة السعيدة فقط يعني أن المهندسين سيخترعون الباقي.' },
+              video: 'figma variants component states prototype',
+            },
+            {
+              id: 'fig-b3-l3', minutes: 30,
+              title: { en: 'Usability basics', ar: 'أساسيات سهولة الاستخدام' },
+              objectives: { en: ['Size touch targets correctly', 'Reduce required decisions'], ar: ['ضبط أحجام أهداف اللمس', 'تقليل القرارات المطلوبة'] },
+              body: { en: 'Touch targets should be at least 44×44 px, and each screen should ask for one decision. Friction is usually too many choices, not too few.', ar: 'أهداف اللمس لا تقل عن 44×44 بكسل، وكل شاشة تطلب قراراً واحداً. الاحتكاك غالباً من كثرة الخيارات لا قلتها.' },
+              example: { code: 'Icon button 44×44 with 24px icon · one primary CTA per screen', output: 'a screen that is easy to tap and easy to decide on' },
+              mistakes: { en: 'Tiny icon buttons look elegant in a mockup and fail in the hand.', ar: 'أزرار الأيقونات الصغيرة تبدو أنيقة في التصميم وتفشل في الاستخدام.' },
+              video: 'mobile touch target size usability guidelines',
+            },
+          ],
+          quiz: [
+            { q: { en: 'Smart animate matches by…', ar: 'smart animate يطابق حسب…' }, o: [['position only', 'الموضع فقط'], ['layer name', 'اسم الطبقة'], ['colour', 'اللون']], a: 1, e: { en: 'Matching names morph between screens.', ar: 'تطابق الأسماء ينشئ الانتقال.' } },
+            { q: { en: 'Minimum comfortable touch target is…', ar: 'أدنى هدف لمس مريح هو…' }, o: [['24px', '24px'], ['44px', '44px'], ['64px', '64px']], a: 1, e: { en: 'About 44×44 px.', ar: 'نحو 44×44 بكسل.' } },
+          ],
+        },
+      ],
+    },
+    {
+      key: 'upper_intermediate',
+      title: { en: 'Upper-Intermediate', ar: 'فوق المتوسط' },
+      summary: { en: 'Design systems and accessibility.', ar: 'أنظمة التصميم والوصول.' },
+      modules: [
+        {
+          key: 'fig-m4',
+          title: { en: 'Systems, not screens', ar: 'أنظمة لا شاشات' },
+          theory: {
+            en: 'A design system is a small set of decisions applied consistently. It accelerates design and makes the product feel coherent.',
+            ar: 'نظام التصميم مجموعة صغيرة من القرارات تُطبّق باتساق. يسرّع التصميم ويجعل المنتج متماسكاً.',
+          },
+          lessons: [
+            {
+              id: 'fig-b4-l1', minutes: 35,
+              title: { en: 'Building a small library', ar: 'بناء مكتبة صغيرة' },
+              objectives: { en: ['Cover the core components', 'Document usage rules'], ar: ['تغطية المكونات الأساسية', 'توثيق قواعد الاستخدام'] },
+              body: { en: 'Start with the eight components that appear everywhere: button, input, card, badge, tabs, modal, list item, empty state. Document when *not* to use each.', ar: 'ابدأ بالمكونات الثمانية المتكررة: الزر والحقل والبطاقة والشارة والتبويبات والنافذة وعنصر القائمة وحالة الفراغ. وثّق متى *لا* تستخدم كل واحد.' },
+              example: { code: 'Button / Input / Card / Badge / Tabs / Modal / ListItem / EmptyState', output: 'a library that covers most screens' },
+              mistakes: { en: 'A library with 60 components nobody uses slows the team down.', ar: 'مكتبة بها 60 مكوناً لا يستخدمها أحد تبطئ الفريق.' },
+              video: 'figma design system starter components',
+            },
+            {
+              id: 'fig-b4-l2', minutes: 30,
+              title: { en: 'Accessible contrast and type', ar: 'التباين والخطوط المتاحة' },
+              objectives: { en: ['Check contrast in design', 'Avoid colour-only signals'], ar: ['فحص التباين داخل التصميم', 'تجنّب الإشارات اللونية فقط'] },
+              body: { en: '4.5:1 for body text and 3:1 for large text. Error and success states need an icon or label as well as colour, because not everyone distinguishes red from green.', ar: '4.5:1 للنص العادي و3:1 للنص الكبير. حالات الخطأ والنجاح تحتاج أيقونة أو نصاً مع اللون، لأن البعض لا يميّز الأحمر من الأخضر.' },
+              example: { code: 'Error: red icon + “Required” text + red border', output: 'a message readable without colour' },
+              mistakes: { en: 'Light grey text on white looks refined and is unreadable outdoors.', ar: 'النص الرمادي الفاتح على الأبيض يبدو أنيقاً وغير مقروء في الخارج.' },
+              video: 'ui accessibility contrast wcag design',
+            },
+            {
+              id: 'fig-b4-l3', minutes: 35,
+              title: { en: 'Designing for Arabic and RTL', ar: 'التصميم للعربية والاتجاه من اليمين' },
+              objectives: { en: ['Mirror layouts correctly', 'Choose Arabic-capable type'], ar: ['عكس التخطيط بشكل صحيح', 'اختيار خط يدعم العربية'] },
+              body: { en: 'Mirror layout and icons with direction, but never mirror numbers, charts or logos. Arabic needs larger line height and a font with real Arabic glyphs.', ar: 'اعكس التخطيط والأيقونات مع الاتجاه، لكن لا تعكس الأرقام أو الرسوم أو الشعارات. العربية تحتاج ارتفاع سطر أكبر وخطاً يحتوي محارف عربية حقيقية.' },
+              example: { code: 'dir=rtl · mirrored nav · line-height 1.8 · Arabic font', output: 'a layout that reads naturally in Arabic' },
+              mistakes: { en: 'Machine-mirroring an entire screen flips charts and logos too.', ar: 'عكس الشاشة كاملة آلياً يقلب الرسوم والشعارات أيضاً.' },
+              video: 'rtl design arabic ui best practices',
+            },
+          ],
+          quiz: [
+            { q: { en: 'Body text contrast target is…', ar: 'هدف تباين النص العادي…' }, o: [['2:1', '2:1'], ['4.5:1', '4.5:1'], ['7:1 minimum always', '7:1 دائماً']], a: 1, e: { en: 'WCAG AA requires 4.5:1.', ar: 'WCAG AA يتطلب 4.5:1.' } },
+            { q: { en: 'In RTL you should never mirror…', ar: 'في RTL لا تعكس أبداً…' }, o: [['navigation', 'التنقل'], ['numbers and logos', 'الأرقام والشعارات'], ['text alignment', 'محاذاة النص']], a: 1, e: { en: 'Data and brand marks stay as they are.', ar: 'البيانات والشعارات تبقى كما هي.' } },
+          ],
+        },
+      ],
+    },
+    {
+      key: 'advanced',
+      title: { en: 'Advanced', ar: 'متقدم' },
+      summary: { en: 'Research, handoff and measurable quality.', ar: 'البحث والتسليم والجودة القابلة للقياس.' },
+      modules: [
+        {
+          key: 'fig-m5',
+          title: { en: 'From file to product', ar: 'من الملف إلى المنتج' },
+          theory: {
+            en: 'Design ends when a real user succeeds. Research, handoff and quality checks are what connect a beautiful file to that outcome.',
+            ar: 'ينتهي التصميم عندما ينجح مستخدم حقيقي. البحث والتسليم وفحوص الجودة هي ما يربط ملفاً جميلاً بتلك النتيجة.',
+          },
+          lessons: [
+            {
+              id: 'fig-b5-l1', minutes: 35,
+              title: { en: 'Testing with five users', ar: 'الاختبار مع خمسة مستخدمين' },
+              objectives: { en: ['Write a task-based script', 'Separate observation from opinion'], ar: ['كتابة سيناريو قائم على مهمة', 'فصل الملاحظة عن الرأي'] },
+              body: { en: 'Five users reveal most major usability failures. Give a task, stay quiet, and record where they hesitate — hesitation is the finding.', ar: 'خمسة مستخدمين يكشفون معظم مشكلات الاستخدام الكبرى. أعطِ مهمة، والتزم الصمت، وسجّل مواضع التردد، فالتردد هو النتيجة.' },
+              example: { code: 'Task: “Find the lesson you left unfinished.” (no hints)', output: 'observed path, hesitations, wrong turns' },
+              mistakes: { en: 'Explaining the interface during the test destroys the result.', ar: 'شرح الواجهة أثناء الاختبار يلغي النتيجة.' },
+              video: 'usability testing 5 users script',
+            },
+            {
+              id: 'fig-b5-l2', minutes: 35,
+              title: { en: 'Developer handoff', ar: 'التسليم للمطورين' },
+              objectives: { en: ['Prepare specs and tokens', 'Name layers meaningfully'], ar: ['تحضير المواصفات والرموز', 'تسمية الطبقات بمعنى'] },
+              body: { en: 'Handoff is a contract: tokens, spacing, states, and edge cases (empty, loading, error, long text). Name layers so the developer can search them.', ar: 'التسليم عقد: الرموز والمسافات والحالات والحالات الحدّية (فارغ، تحميل، خطأ، نص طويل). سمِّ الطبقات ليبحث عنها المطور.' },
+              example: { code: 'Spec: 16px body · 24 padding · 5 states · Arabic long-text sample', output: 'an implementation without guesswork' },
+              mistakes: { en: 'Shipping one happy-path mockup forces the developer to design the rest.', ar: 'تسليم نموذج واحد للحالة السعيدة يجبر المطور على تصميم الباقي.' },
+              video: 'figma developer handoff specs tokens',
+            },
+            {
+              id: 'fig-b5-l3', minutes: 40,
+              title: { en: 'Measuring design quality', ar: 'قياس جودة التصميم' },
+              objectives: { en: ['Define success metrics', 'Review designs against them'], ar: ['تحديد مقاييس النجاح', 'مراجعة التصميم عليها'] },
+              body: { en: 'Pick two or three metrics — task completion, time to first lesson, error rate — and review the design against them after release. Aesthetics without a metric is decoration.', ar: 'اختر مقياسين أو ثلاثة — إكمال المهمة وزمن أول درس ومعدل الخطأ — وراجع التصميم عليها بعد الإطلاق. الجمال دون مقياس زخرفة.' },
+              example: { code: 'Metric: % of new users finishing lesson 1 within 10 minutes', output: 'a design decision you can evaluate' },
+              mistakes: { en: 'Redesigning from opinion instead of evidence repeats the same mistakes.', ar: 'إعادة التصميم بالرأي بدل الدليل تكرر الأخطاء نفسها.' },
+              video: 'ux metrics measuring design impact',
+            },
+          ],
+          quiz: [
+            { q: { en: 'Five usability tests reveal…', ar: 'خمسة اختبارات استخدام تكشف…' }, o: [['nothing useful', 'لا شيء مفيد'], ['most major issues', 'معظم المشكلات الكبرى'], ['every edge case', 'كل الحالات']], a: 1, e: { en: 'Most severe issues surface quickly.', ar: 'أخطر المشكلات تظهر سريعاً.' } },
+            { q: { en: 'Good handoff includes…', ar: 'التسليم الجيد يشمل…' }, o: [['one screen', 'شاشة واحدة'], ['states and edge cases', 'الحالات والحالات الحدّية'], ['a video only', 'فيديو فقط']], a: 1, e: { en: 'Every state must be specified.', ar: 'كل حالة يجب تحديدها.' } },
+          ],
+        },
+      ],
+    },
+  ],
+};
