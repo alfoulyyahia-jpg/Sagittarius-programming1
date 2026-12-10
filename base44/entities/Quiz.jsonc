@@ -1,0 +1,99 @@
+{
+  "name": "Quiz",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "description": "Legacy learning track the quiz belongs to"
+    },
+    "course_id": {
+      "type": "string"
+    },
+    "lesson_id": {
+      "type": "string",
+      "description": "Lesson quiz attached to"
+    },
+    "duration_minutes": {
+      "type": "number",
+      "default": 10,
+      "description": "0 means no time limit"
+    },
+    "passing_score": {
+      "type": "number",
+      "default": 70
+    },
+    "allow_retry": {
+      "type": "boolean",
+      "default": true
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "mcq",
+              "text"
+            ]
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "correct_index": {
+            "type": "number"
+          },
+          "model_answer": {
+            "type": "string"
+          },
+          "points": {
+            "type": "number",
+            "default": 1
+          },
+          "explanation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "prompt"
+        ]
+      }
+    }
+  },
+  "required": [
+    "title",
+    "questions"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "name": "ForumPost",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Post title"
+    },
+    "content": {
+      "type": "string",
+      "description": "Post content"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "general",
+        "beginner",
+        "c",
+        "cpp",
+        "csharp",
+        "python",
+        "javascript",
+        "html_css",
+        "sql"
+      ],
+      "description": "Post category"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "Attached file/image/video URL"
+    },
+    "attachment_name": {
+      "type": "string",
+      "description": "Original attachment file name"
+    },
+    "attachment_type": {
+      "type": "string",
+      "description": "Attachment mime type"
+    },
+    "security_verified": {
+      "type": "boolean",
+      "default": false,
+      "description": "Set when the AI security gate approved the payload"
+    },
+    "author_name": {
+      "type": "string",
+      "description": "Author display name"
+    }
+  },
+  "required": [
+    "title",
+    "content"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {},
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

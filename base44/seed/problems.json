@@ -1,0 +1,425 @@
+[
+  {
+    "id": "beg-p1",
+    "course_key": "beginner",
+    "module_key": "beg-m1",
+    "title": "Read two numbers and print their sum",
+    "difficulty": "easy",
+    "language": "python",
+    "statement": "Read two whole numbers, one per line, and print their sum.\n\nThis is the first complete program: input, processing, output.",
+    "input_format": "Two lines, each containing one integer (|value| ≤ 10000).",
+    "output_format": "A single line with the sum.",
+    "constraints": "−10000 ≤ a, b ≤ 10000",
+    "samples": [
+      { "input": "4\n6\n", "output": "10", "explanation": "4 + 6 = 10." },
+      { "input": "-3\n3\n", "output": "0", "explanation": "Negative numbers work the same way." }
+    ],
+    "starter_code": "a = int(input())\nb = int(input())\n# print the sum\n",
+    "hints": [
+      "`input()` gives you text — wrap it in `int()` before adding.",
+      "Read both values into two variables, then `print(a + b)`.",
+      "Beware: reading a missing line raises an error, but the judge always supplies both lines."
+    ],
+    "tests": [
+      { "input": "4\n6\n", "expected": "10", "hidden": false },
+      { "input": "-3\n3\n", "expected": "0", "hidden": false },
+      { "input": "10000\n10000\n", "expected": "20000", "hidden": true },
+      { "input": "0\n0\n", "expected": "0", "hidden": true }
+    ]
+  },
+  {
+    "id": "beg-p2",
+    "course_key": "beginner",
+    "module_key": "beg-m1",
+    "title": "Even or odd",
+    "difficulty": "medium",
+    "language": "python",
+    "statement": "Read one integer and print `even` if it is divisible by 2, otherwise print `odd`.",
+    "input_format": "One line with an integer.",
+    "output_format": "`even` or `odd` (lowercase).",
+    "constraints": "−10^9 ≤ n ≤ 10^9",
+    "samples": [
+      { "input": "7\n", "output": "odd", "explanation": "7 % 2 is 1." },
+      { "input": "0\n", "output": "even", "explanation": "Zero is divisible by 2." }
+    ],
+    "starter_code": "n = int(input())\n# print even or odd\n",
+    "hints": [
+      "The remainder operator `%` gives what is left after division.",
+      "A number is even when `n % 2 == 0`.",
+      "Use `if` / `else` — exactly one line must be printed."
+    ],
+    "tests": [
+      { "input": "7\n", "expected": "odd", "hidden": false },
+      { "input": "0\n", "expected": "even", "hidden": false },
+      { "input": "-4\n", "expected": "even", "hidden": true },
+      { "input": "999999999\n", "expected": "odd", "hidden": true }
+    ]
+  },
+  {
+    "id": "beg-p3",
+    "course_key": "beginner",
+    "module_key": "beg-m2",
+    "title": "Sum from 1 to N",
+    "difficulty": "easy",
+    "language": "python",
+    "statement": "Read N and print the sum of all integers from 1 to N inclusive.",
+    "input_format": "One line with an integer N.",
+    "output_format": "One line with the sum.",
+    "constraints": "1 ≤ N ≤ 10^6",
+    "samples": [
+      { "input": "5\n", "output": "15", "explanation": "1+2+3+4+5 = 15." },
+      { "input": "1\n", "output": "1", "explanation": "Only the first number." }
+    ],
+    "starter_code": "n = int(input())\ntotal = 0\n# loop from 1 to n\nprint(total)\n",
+    "hints": [
+      "`range(1, n + 1)` produces 1 through n — the end value is excluded.",
+      "Accumulate into a variable initialised to 0 before the loop.",
+      "N can be large; a single loop is fast enough, but closed-form `n*(n+1)//2` is faster."
+    ],
+    "tests": [
+      { "input": "5\n", "expected": "15", "hidden": false },
+      { "input": "1\n", "expected": "1", "hidden": false },
+      { "input": "100\n", "expected": "5050", "hidden": true },
+      { "input": "1000000\n", "expected": "500000500000", "hidden": true }
+    ]
+  },
+  {
+    "id": "beg-p4",
+    "course_key": "beginner",
+    "module_key": "beg-m2",
+    "title": "Count down with a while loop",
+    "difficulty": "medium",
+    "language": "python",
+    "statement": "Read N and print every number from N down to 1, each on its own line.",
+    "input_format": "One integer N.",
+    "output_format": "N lines, counting down.",
+    "constraints": "1 ≤ N ≤ 1000",
+    "samples": [
+      { "input": "3\n", "output": "3\n2\n1", "explanation": "Each value on its own line." }
+    ],
+    "starter_code": "n = int(input())\nwhile n > 0:\n    pass  # print and decrease\n",
+    "hints": [
+      "A `while` loop repeats while its condition stays true.",
+      "Decrease the counter inside the loop, otherwise it never ends.",
+      "Print before decreasing so N itself is included."
+    ],
+    "tests": [
+      { "input": "3\n", "expected": "3\n2\n1", "hidden": false },
+      { "input": "1\n", "expected": "1", "hidden": false },
+      { "input": "5\n", "expected": "5\n4\n3\n2\n1", "hidden": true }
+    ]
+  },
+  {
+    "id": "beg-p5",
+    "course_key": "beginner",
+    "module_key": "beg-m3",
+    "title": "Largest value in a list",
+    "difficulty": "medium",
+    "language": "python",
+    "statement": "The first line contains N, the second contains N integers. Print the largest one.",
+    "input_format": "Line 1: N. Line 2: N integers separated by spaces.",
+    "output_format": "The maximum value.",
+    "constraints": "1 ≤ N ≤ 1000",
+    "samples": [
+      { "input": "4\n3 9 1 4\n", "output": "9", "explanation": "9 is the biggest." }
+    ],
+    "starter_code": "n = int(input())\nvalues = list(map(int, input().split()))\n# print the maximum\n",
+    "hints": [
+      "`input().split()` breaks the line into pieces; `map(int, ...)` converts each.",
+      "You can track the maximum in a loop, or use the built-in `max`.",
+      "The array always has at least one element, so initialising with `values[0]` is safe."
+    ],
+    "tests": [
+      { "input": "4\n3 9 1 4\n", "expected": "9", "hidden": false },
+      { "input": "3\n-5 -2 -9\n", "expected": "-2", "hidden": true },
+      { "input": "5\n7 7 7 7 7\n", "expected": "7", "hidden": true }
+    ]
+  },
+  {
+    "id": "beg-p6",
+    "course_key": "beginner",
+    "module_key": "beg-m3",
+    "title": "Count the even numbers",
+    "difficulty": "hard",
+    "language": "python",
+    "statement": "Given N integers, print how many of them are even.",
+    "input_format": "Line 1: N. Line 2: N integers.",
+    "output_format": "A single count.",
+    "constraints": "1 ≤ N ≤ 10^5",
+    "samples": [
+      { "input": "5\n2 3 4 5 6\n", "output": "3", "explanation": "2, 4 and 6 are even." }
+    ],
+    "starter_code": "n = int(input())\nvalues = list(map(int, input().split()))\n# count evens\n",
+    "hints": [
+      "Write a helper `is_even(n)` and call it for each value.",
+      "`sum(1 for v in values if v % 2 == 0)` counts without a manual counter.",
+      "Keep the helper separate: it makes the intent obvious and easy to reuse."
+    ],
+    "tests": [
+      { "input": "5\n2 3 4 5 6\n", "expected": "3", "hidden": false },
+      { "input": "1\n7\n", "expected": "0", "hidden": true },
+      { "input": "4\n-2 0 2 4\n", "expected": "4", "hidden": true }
+    ]
+  },
+  {
+    "id": "py-p1",
+    "course_key": "python",
+    "module_key": "py-m1",
+    "title": "Convert Celsius to Fahrenheit",
+    "difficulty": "easy",
+    "language": "python",
+    "statement": "Read a temperature in Celsius and print the Fahrenheit value with exactly one decimal place.\n\nFormula: F = C × 9/5 + 32.",
+    "input_format": "One number (may be decimal).",
+    "output_format": "One number with one decimal place, e.g. `98.6`.",
+    "constraints": "−100 ≤ C ≤ 100",
+    "samples": [
+      { "input": "37\n", "output": "98.6", "explanation": "37 × 1.8 + 32 = 98.6." },
+      { "input": "0\n", "output": "32.0", "explanation": "The format keeps one decimal even for whole results." }
+    ],
+    "starter_code": "c = float(input())\n# convert and print with 1 decimal\n",
+    "hints": [
+      "`float()` is required: the input may contain a decimal point.",
+      "Format with an f-string: `f\"{value:.1f}\"`.",
+      "Integer division `9/5` in Python 3 already returns 1.8 — no cast needed."
+    ],
+    "tests": [
+      { "input": "37\n", "expected": "98.6", "hidden": false },
+      { "input": "0\n", "expected": "32.0", "hidden": false },
+      { "input": "100\n", "expected": "212.0", "hidden": true },
+      { "input": "-40\n", "expected": "-40.0", "hidden": true }
+    ]
+  },
+  {
+    "id": "py-p2",
+    "course_key": "python",
+    "module_key": "py-m1",
+    "title": "Grade bands",
+    "difficulty": "medium",
+    "language": "python",
+    "statement": "Read a mark (0–100) and print the grade: `A` for 90+, `B` for 80+, `C` for 70+, otherwise `F`.",
+    "input_format": "One integer mark.",
+    "output_format": "A single letter.",
+    "constraints": "0 ≤ mark ≤ 100",
+    "samples": [
+      { "input": "85\n", "output": "B", "explanation": "85 reaches 80 but not 90." },
+      { "input": "70\n", "output": "C", "explanation": "The boundary belongs to the lower band." }
+    ],
+    "starter_code": "mark = int(input())\n# print the grade\n",
+    "hints": [
+      "Chain conditions with `elif`.",
+      "Order the checks from highest to lowest, otherwise A becomes unreachable.",
+      "Cover the remainder with `else` so something is always printed."
+    ],
+    "tests": [
+      { "input": "95\n", "expected": "A", "hidden": true },
+      { "input": "80\n", "expected": "B", "hidden": true },
+      { "input": "69\n", "expected": "F", "hidden": true },
+      { "input": "100\n", "expected": "A", "hidden": true }
+    ]
+  },
+  {
+    "id": "py-p3",
+    "course_key": "python",
+    "module_key": "py-m2",
+    "title": "Reverse a list",
+    "difficulty": "easy",
+    "language": "python",
+    "statement": "Read N integers and print them in reverse order, separated by single spaces.",
+    "input_format": "Line 1: N. Line 2: N integers.",
+    "output_format": "The same values reversed.",
+    "constraints": "1 ≤ N ≤ 1000",
+    "samples": [
+      { "input": "3\n1 2 3\n", "output": "3 2 1", "explanation": "Order flipped, spacing preserved." }
+    ],
+    "starter_code": "n = int(input())\nvalues = list(map(int, input().split()))\n# print reversed\n",
+    "hints": [
+      "Slicing with `[::-1]` returns a reversed copy.",
+      "`print(*values)` joins items with spaces automatically.",
+      "Do not add a trailing space: the judge trims line ends, but keep it clean anyway."
+    ],
+    "tests": [
+      { "input": "3\n1 2 3\n", "expected": "3 2 1", "hidden": false },
+      { "input": "1\n5\n", "expected": "5", "hidden": true },
+      { "input": "5\n10 20 30 40 50\n", "expected": "50 40 30 20 10", "hidden": true }
+    ]
+  },
+  {
+    "id": "py-p4",
+    "course_key": "python",
+    "module_key": "py-m2",
+    "title": "Squares of even numbers",
+    "difficulty": "medium",
+    "language": "python",
+    "statement": "Read N integers, keep only the even ones, square them, and print the results in the original order on one line.",
+    "input_format": "Line 1: N. Line 2: N integers.",
+    "output_format": "Space-separated squares.",
+    "constraints": "1 ≤ N ≤ 1000",
+    "samples": [
+      { "input": "4\n1 2 3 4\n", "output": "4 16", "explanation": "2²=4 and 4²=16." }
+    ],
+    "starter_code": "n = int(input())\nvalues = list(map(int, input().split()))\n# filter, square, print\n",
+    "hints": [
+      "A comprehension can filter and transform at the same time.",
+      "`[v*v for v in values if v % 2 == 0]` does both steps.",
+      "If no value is even, print an empty line — the judge expects exactly that."
+    ],
+    "tests": [
+      { "input": "4\n1 2 3 4\n", "expected": "4 16", "hidden": false },
+      { "input": "3\n1 3 5\n", "expected": "", "hidden": true },
+      { "input": "2\n-2 3\n", "expected": "4", "hidden": true }
+    ]
+  },
+  {
+    "id": "js-p1",
+    "course_key": "javascript",
+    "module_key": "js-m1",
+    "title": "Strict equality check",
+    "difficulty": "easy",
+    "language": "javascript",
+    "statement": "You are given two lines. Print `same` if they represent the same number with the same type after conversion, otherwise `different`.\n\nBoth lines must be read as numbers; this exercise practices converting before comparing.",
+    "input_format": "Two lines, each a number.",
+    "output_format": "`same` or `different`.",
+    "constraints": "−1000 ≤ value ≤ 1000",
+    "samples": [
+      { "input": "5\n5\n", "output": "same", "explanation": "Both are 5." },
+      { "input": "5\n6\n", "output": "different", "explanation": "Values differ." }
+    ],
+    "starter_code": "const fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split('\\n');\n// compare as numbers\n",
+    "hints": [
+      "Input arrives as text; convert with `Number(...)`.",
+      "Compare the converted numbers with `===`, not `==`.",
+      "Print exactly one lowercase word."
+    ],
+    "tests": [
+      { "input": "5\n5\n", "expected": "same", "hidden": false },
+      { "input": "5\n6\n", "expected": "different", "hidden": false },
+      { "input": "0\n0\n", "expected": "same", "hidden": true }
+    ]
+  },
+  {
+    "id": "js-p2",
+    "course_key": "javascript",
+    "module_key": "js-m2",
+    "title": "Sum of positive numbers",
+    "difficulty": "medium",
+    "language": "javascript",
+    "statement": "Read N numbers and print the sum of the positive ones only.",
+    "input_format": "Line 1: N. Line 2: N numbers.",
+    "output_format": "A single number.",
+    "constraints": "1 ≤ N ≤ 1000",
+    "samples": [
+      { "input": "5\n3 -1 4 -2 5\n", "output": "12", "explanation": "3 + 4 + 5 = 12." }
+    ],
+    "starter_code": "const fs = require('fs');\nconst [first, second] = fs.readFileSync(0, 'utf8').trim().split('\\n');\nconst values = second.split(' ').map(Number);\n// sum positives\n",
+    "hints": [
+      "`filter` keeps values above zero.",
+      "`reduce` folds the filtered list into one number.",
+      "An empty result sums to 0 — initialise the accumulator explicitly."
+    ],
+    "tests": [
+      { "input": "5\n3 -1 4 -2 5\n", "expected": "12", "hidden": false },
+      { "input": "3\n-1 -2 -3\n", "expected": "0", "hidden": true },
+      { "input": "2\n10 20\n", "expected": "30", "hidden": true }
+    ]
+  },
+  {
+    "id": "c-p1",
+    "course_key": "c",
+    "module_key": "c-m1",
+    "title": "Sum of two integers in C",
+    "difficulty": "easy",
+    "language": "c",
+    "statement": "Read two integers and print their sum.",
+    "input_format": "Two integers separated by a space or newline.",
+    "output_format": "One integer.",
+    "constraints": "|a|, |b| ≤ 10000",
+    "samples": [
+      { "input": "3 4\n", "output": "7", "explanation": "3 + 4 = 7." }
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    if (scanf(\"%d %d\", &a, &b) != 2) return 1;\n    // print the sum\n    return 0;\n}",
+    "hints": [
+      "`scanf` needs the addresses of your variables (`&a`).",
+      "Always check that `scanf` returned 2 before using the values.",
+      "`printf(\"%d\\n\", a + b)` prints a single integer."
+    ],
+    "tests": [
+      { "input": "3 4\n", "expected": "7", "hidden": false },
+      { "input": "-5 5\n", "expected": "0", "hidden": true },
+      { "input": "10000 10000\n", "expected": "20000", "hidden": true }
+    ]
+  },
+  {
+    "id": "c-p2",
+    "course_key": "c",
+    "module_key": "c-m2",
+    "title": "Maximum of an array",
+    "difficulty": "medium",
+    "language": "c",
+    "statement": "Read N followed by N integers and print the largest.",
+    "input_format": "Line 1: N. Line 2: N integers.",
+    "output_format": "The maximum value.",
+    "constraints": "1 ≤ N ≤ 1000",
+    "samples": [
+      { "input": "4\n3 9 1 4\n", "output": "9", "explanation": "9 is largest." }
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1) return 1;\n    int best, x;\n    scanf(\"%d\", &best);\n    for (int i = 1; i < n; i++) {\n        scanf(\"%d\", &x);\n        // update best\n    }\n    printf(\"%d\\n\", best);\n    return 0;\n}",
+    "hints": [
+      "Start with the first value as the current best.",
+      "Update only when the new value is strictly larger.",
+      "Reading values in a loop avoids allocating an array at all."
+    ],
+    "tests": [
+      { "input": "4\n3 9 1 4\n", "expected": "9", "hidden": false },
+      { "input": "3\n-5 -2 -9\n", "expected": "-2", "hidden": true },
+      { "input": "1\n42\n", "expected": "42", "hidden": true }
+    ]
+  },
+  {
+    "id": "sql-p1",
+    "course_key": "sql",
+    "module_key": "sql-m1",
+    "title": "Select adults from a table",
+    "difficulty": "easy",
+    "language": "sql",
+    "statement": "A table `people(name TEXT, age INTEGER)` is created for you with sample rows in every test. Write one query that returns the `name` of everyone whose age is at least 18, ordered by name ascending.",
+    "input_format": "No input is read; the table already exists.",
+    "output_format": "One column `name`, sorted ascending.",
+    "constraints": "Ages may be NULL — those rows must not appear.",
+    "samples": [
+      { "input": "", "output": "Ada\nLinus", "explanation": "Both are 18 or older and sorted." }
+    ],
+    "starter_code": "SELECT name FROM people WHERE age >= 18 ORDER BY name;",
+    "hints": [
+      "Filter rows with `WHERE`.",
+      "`age >= 18` already excludes NULLs, because NULL comparisons are never true.",
+      "Always add `ORDER BY name` — without it the order is undefined."
+    ],
+    "tests": [
+      { "input": "", "expected": "Ada\nLinus", "hidden": false }
+    ]
+  },
+  {
+    "id": "sql-p2",
+    "course_key": "sql",
+    "module_key": "sql-m2",
+    "title": "Average score per course",
+    "difficulty": "medium",
+    "language": "sql",
+    "statement": "Table `attempts(course TEXT, score INTEGER)` exists. Return each course and its average score rounded to one decimal, ordered by course name.",
+    "input_format": "No input.",
+    "output_format": "Columns `course` and `avg_score`, ordered by course.",
+    "constraints": "Every course has at least one attempt.",
+    "samples": [
+      { "input": "", "output": "js|82.5", "explanation": "The average is rounded to one decimal." }
+    ],
+    "starter_code": "SELECT course, ROUND(AVG(score), 1) AS avg_score\nFROM attempts\nGROUP BY course\nORDER BY course;",
+    "hints": [
+      "Group by the column you want one row per value of.",
+      "`AVG` ignores NULLs automatically.",
+      "`ROUND(value, 1)` keeps one decimal place."
+    ],
+    "tests": [
+      { "input": "", "expected": "js|82.5", "hidden": false }
+    ]
+  }
+]

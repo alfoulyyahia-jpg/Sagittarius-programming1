@@ -1,0 +1,33 @@
+{
+  "name": "Complaint",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Complainant name"
+    },
+    "email": {
+      "type": "string",
+      "description": "Complainant email"
+    },
+    "message": {
+      "type": "string",
+      "description": "Complaint message"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "reviewed",
+        "resolved"
+      ],
+      "default": "pending",
+      "description": "Complaint status"
+    }
+  },
+  "required": [
+    "name",
+    "email",
+    "message"
+  ]
+}

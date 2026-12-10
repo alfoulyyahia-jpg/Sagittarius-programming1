@@ -1,0 +1,77 @@
+{
+  "name": "Notebook",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Notebook title"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Text notes"
+    },
+    "code": {
+      "type": "string",
+      "description": "Code content"
+    },
+    "language": {
+      "type": "string",
+      "description": "Programming language of code"
+    },
+    "verified_by_ai": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether AI verified this notebook"
+    },
+    "ai_feedback": {
+      "type": "string",
+      "description": "AI feedback after verification"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "user.email": {
+        "$exists": true
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

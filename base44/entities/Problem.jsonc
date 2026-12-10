@@ -1,0 +1,128 @@
+{
+  "name": "Problem",
+  "type": "object",
+  "properties": {
+    "course_id": {
+      "type": "string",
+      "description": "Course the problem belongs to"
+    },
+    "course_key": {
+      "type": "string",
+      "description": "Legacy curriculum key"
+    },
+    "module_key": {
+      "type": "string",
+      "description": "Legacy module key"
+    },
+    "lesson_id": {
+      "type": "string",
+      "description": "Lesson the problem is attached to"
+    },
+    "title": {
+      "type": "string"
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ],
+      "default": "easy",
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ]
+    },
+    "language": {
+      "type": "string",
+      "description": "Primary language id"
+    },
+    "supported_languages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Languages a student may submit in"
+    },
+    "statement": {
+      "type": "string",
+      "description": "Full problem statement in markdown"
+    },
+    "input_format": {
+      "type": "string"
+    },
+    "output_format": {
+      "type": "string"
+    },
+    "constraints": {
+      "type": "string"
+    },
+    "samples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "string"
+          },
+          "output": {
+            "type": "string"
+          },
+          "explanation": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "starter_code": {
+      "type": "string"
+    },
+    "hints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "time_limit_ms": {
+      "type": "number",
+      "default": 4000
+    },
+    "memory_limit_mb": {
+      "type": "number",
+      "default": 256
+    },
+    "ai_analysis": {
+      "type": "object",
+      "description": "AI suggestions for the administrator to review before publishing"
+    },
+    "published": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "title",
+    "statement",
+    "language"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

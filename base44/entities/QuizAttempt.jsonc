@@ -1,0 +1,77 @@
+{
+  "name": "QuizAttempt",
+  "type": "object",
+  "properties": {
+    "quiz_id": {
+      "type": "string",
+      "description": "ID of the quiz taken"
+    },
+    "quiz_title": {
+      "type": "string",
+      "description": "Quiz title snapshot"
+    },
+    "score": {
+      "type": "number",
+      "description": "Final score percentage"
+    },
+    "passed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the score reached the 70% threshold"
+    },
+    "auto_submitted": {
+      "type": "boolean",
+      "default": false,
+      "description": "Submitted automatically by the anti-cheat guard"
+    }
+  },
+  "required": [
+    "quiz_id",
+    "score"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
